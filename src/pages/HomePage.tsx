@@ -41,7 +41,7 @@ export function HomePage() {
             className="mt-8 max-w-lg text-base sm:text-lg leading-relaxed text-slate-300 font-light hero-fade-in"
             style={{ animationDelay: "0.6s" }}
           >
-            Advanced Autonomous Underwater Vehicles
+            Advanced Autonomous Underwater Vehicles{" "}
             <br className="hidden sm:block" />
             Engineered for Stability. Built for Exploration.
           </p>

@@ -58,7 +58,7 @@ export function AboutPage() {
           {/* Right Image */}
           <div className="flex justify-center lg:justify-end lg:w-1/2 mt-10 lg:mt-0">
             <img
-              src="/vehicles/auv%20icon.png"
+              src="/vehicles/auv-icon.webp"
               alt="AUV Icon"
               className="w-full max-w-none lg:max-w-[130%] lg:scale-[1.35] xl:scale-[1.55] lg:translate-x-24 xl:translate-x-40 object-contain drop-shadow-[0_0_25px_rgba(34,211,238,0.3)]"
               style={{ transformOrigin: 'center right' }}
@@ -96,7 +96,7 @@ export function AboutPage() {
         <div className="max-w-6xl mx-auto w-full flex flex-col lg:flex-row items-stretch mb-24">
 
           {/* Left: 71% */}
-          <div className="relative flex flex-col items-start justify-center pr-14 lg:w-[45%]">
+          <div className="relative flex flex-col items-start justify-center lg:pr-14 lg:w-[45%]">
             {/* Radar bg */}
             <div className="absolute left-[-5%] top-1/2 -translate-y-1/2 w-[350px] h-[350px] opacity-[0.04] pointer-events-none">
               <svg viewBox="0 0 200 200" fill="none" className="w-full h-full">
@@ -127,14 +127,14 @@ export function AboutPage() {
           <div className="hidden lg:block w-px self-stretch bg-white/10 mx-6" />
 
           {/* Right: paragraphs */}
-          <div className="flex flex-col justify-center pl-10 lg:w-[55%] gap-6">
+          <div className="flex flex-col justify-center mt-10 lg:mt-0 lg:pl-10 lg:w-[55%] gap-6">
             <p className="text-[14px] leading-[1.8] text-slate-300">
-              Yet, more than 80% of the deep ocean remains
+              Yet, more than 80% of the deep ocean remains{" "}
               <br className="hidden sm:block" />
               unexplored and unmapped.
             </p>
             <p className="text-[14px] leading-[1.8] text-slate-300">
-              From climate insights to resource discovery,
+              From climate insights to resource discovery,{" "}
               <br className="hidden sm:block" />
               from infrastructure inspection to scientific research—
               <br className="hidden sm:block" />
@@ -237,7 +237,7 @@ export function AboutPage() {
         </div>
 
         {/* Section heading */}
-        <div className="relative z-10 text-center pt-2 pb-0">
+        <div className="relative z-10 text-center pt-16 pb-0">
           <h2 className="font-[Orbitron] font-bold text-white uppercase tracking-[0.25em] text-[36px] lg:text-[44px]">
             OUR TEAM
           </h2>
