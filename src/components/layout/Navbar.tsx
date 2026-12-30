@@ -35,17 +35,17 @@ export function Navbar({ dark = false, absolute = false }: NavbarProps) {
 
   return (
     <header
-      className={`${absolute ? "absolute" : "fixed"} top-0 left-0 w-full z-50 transition-all duration-500 ${hidden ? "-translate-y-full opacity-0" : "translate-y-0 opacity-100"}`}
+      className={`${absolute ? "absolute" : "fixed"} top-0 left-0 w-full z-50 transition-all duration-500 ${hidden && !mobileOpen ? "-translate-y-full opacity-0" : "translate-y-0 opacity-100"}`}
     >
       <nav
-        className={`grid grid-cols-3 items-center px-8 lg:px-12 py-4 transition-all duration-300 ${
+        className={`flex justify-between lg:grid lg:grid-cols-3 items-center px-6 sm:px-8 lg:px-12 py-4 transition-all duration-300 ${
           dark ? "bg-black/90 backdrop-blur-md" : "bg-transparent"
         }`}
       >
         {/* Logo */}
         <a href="#home" className="flex items-center gap-3 group">
           <img
-            src="/hero/logo.png?v=2"
+            src="/hero/logo.webp"
             alt="Chinmaya AUV Logo"
             className="h-16 w-auto object-contain group-hover:opacity-80 transition-opacity duration-300"
           />
@@ -72,6 +72,7 @@ export function Navbar({ dark = false, absolute = false }: NavbarProps) {
                 <>
                   <button
                     onClick={() => setDropdownOpen((prev) => !prev)}
+                    aria-expanded={dropdownOpen}
                     className="relative px-4 py-2 text-[13px] font-medium tracking-wider text-slate-300 hover:text-white transition-colors duration-300 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-0 after:h-[2px] after:bg-cyan-400 after:transition-all after:duration-300 hover:after:w-3/4 flex items-center gap-1"
                   >
                     {link.label}
@@ -95,7 +96,7 @@ export function Navbar({ dark = false, absolute = false }: NavbarProps) {
               ) : (
                 <a
                   href={link.href}
-                  className="relative px-4 py-2 text-[13px] font-medium tracking-wider text-slate-300 hover:text-white transition-colors duration-300 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-0 after:h-[2px] after:bg-cyan-400 after:transition-all after:duration-300 hover:after:w-3/4"
+                  className="relative block whitespace-nowrap px-4 py-2 text-[13px] font-medium tracking-wider text-slate-300 hover:text-white transition-colors duration-300 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-0 after:h-[2px] after:bg-cyan-400 after:transition-all after:duration-300 hover:after:w-3/4"
                 >
                   {link.label}
                 </a>
@@ -114,6 +115,7 @@ export function Navbar({ dark = false, absolute = false }: NavbarProps) {
           onClick={() => setMobileOpen(!mobileOpen)}
           className="lg:hidden flex flex-col gap-1.5 p-2"
           aria-label="Toggle menu"
+          aria-expanded={mobileOpen}
         >
           <span
             className={`block w-6 h-0.5 bg-white transition-all duration-300 ${mobileOpen ? "rotate-45 translate-y-2" : ""}`}
@@ -130,7 +132,7 @@ export function Navbar({ dark = false, absolute = false }: NavbarProps) {
       {/* Mobile Menu */}
       <div
         className={`lg:hidden overflow-hidden transition-all duration-500 ${
-          mobileOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"
+          mobileOpen ? "max-h-[500px] opacity-100 visible" : "max-h-0 opacity-0 invisible"
         }`}
       >
         <div className="bg-black/95 backdrop-blur-xl border-t border-white/10 px-8 py-6 flex flex-col gap-4">
