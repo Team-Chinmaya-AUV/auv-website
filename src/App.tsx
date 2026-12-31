@@ -3,6 +3,7 @@ import { useHashRoute } from "./hooks/useHashRoute";
 import {
   HomePage,
   AboutPage,
+  ContactPage,
   DhruvaDetailsPage,
   PragnaDetailsPage,
 } from "./pages";
@@ -20,6 +21,8 @@ export default function App() {
         <PragnaDetailsPage />
       ) : route === "#about" ? (
         <AboutPage />
+      ) : route === "#contact" ? (
+        <ContactPage />
       ) : (
         <HomePage />
       )}

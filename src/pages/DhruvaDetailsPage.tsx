@@ -46,7 +46,7 @@ export function DhruvaDetailsPage() {
                 </div>
 
                 {/* Main Grid Container */}
-                <div className="relative z-30 mx-auto grid h-screen max-w-[1600px] grid-cols-1 md:grid-cols-[40%_60%] items-center px-6 md:px-[60px]">
+                <div className="relative z-30 mx-auto grid h-screen max-w-[1600px] grid-cols-1 md:grid-cols-[40%_60%] items-center px-6 pt-24 pb-64 md:px-[60px] md:pt-0 md:pb-0">
 
                     {/* Left Panel */}
                     <div className="flex flex-col justify-center">
@@ -60,7 +60,7 @@ export function DhruvaDetailsPage() {
 
                         <div className="mb-6 h-[2px] w-[50px] bg-white" />
 
-                        <p className="mb-12 max-w-sm text-[18px] leading-[1.8] text-white/75">
+                        <p className="mb-8 md:mb-12 max-w-sm text-[18px] leading-[1.8] text-white/75">
                             Engineered to explore. Built to endure. Designed to discover.
                         </p>
 
@@ -103,10 +103,10 @@ export function DhruvaDetailsPage() {
 
                 {/* Bottom Stats Row */}
                 <div className="absolute bottom-[30px] left-1/2 z-40 w-[90%] -translate-x-1/2 border-t border-white/10 pt-6">
-                    <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-white/10">
+                    <div className="grid grid-cols-2 xl:grid-cols-4 gap-y-4 divide-x divide-white/10">
 
                         {/* Stat 1: Depth */}
-                        <div className="flex flex-col items-center justify-center px-4 md:flex-row md:items-start md:justify-start md:gap-4 md:px-8">
+                        <div className="flex flex-col items-center justify-center px-4 md:flex-row md:items-start md:justify-start md:gap-4 2xl:px-8">
                             <div className="flex h-12 w-12 items-center justify-center text-white/50">
                                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                                     <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.6 2 5 2 2.3 0 2.3-2 5-2 1.3 0 1.9.5 2.5 1" />
@@ -117,14 +117,14 @@ export function DhruvaDetailsPage() {
                             <div>
                                 <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-white/50">Depth Rating</p>
                                 <div className="flex items-baseline gap-2">
-                                    <span className="text-[42px] font-bold leading-none text-white md:text-[54px]">300</span>
+                                    <span className="text-[42px] font-bold leading-none text-white xl:text-[54px]">300</span>
                                     <span className="text-[12px] font-bold uppercase tracking-widest text-white/50">Meters</span>
                                 </div>
                             </div>
                         </div>
 
                         {/* Stat 2: Endurance */}
-                        <div className="flex flex-col items-center justify-center px-4 md:flex-row md:items-start md:justify-center md:gap-4 md:px-8">
+                        <div className="flex flex-col items-center justify-center px-4 md:flex-row md:items-start md:justify-start xl:justify-center md:gap-4 2xl:px-8">
                             <div className="flex h-12 w-12 items-center justify-center text-white/50">
                                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                                     <circle cx="12" cy="12" r="10" />
@@ -134,14 +134,14 @@ export function DhruvaDetailsPage() {
                             <div>
                                 <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-white/50">Endurance</p>
                                 <div className="flex items-baseline gap-2">
-                                    <span className="text-[42px] font-bold leading-none text-white md:text-[54px]">4+</span>
+                                    <span className="text-[42px] font-bold leading-none text-white xl:text-[54px]">4+</span>
                                     <span className="text-[12px] font-bold uppercase tracking-widest text-white/50">Hours</span>
                                 </div>
                             </div>
                         </div>
 
                         {/* Stat 3: Payload */}
-                        <div className="flex flex-col items-center justify-center px-4 md:flex-row md:items-start md:justify-center md:gap-4 md:px-8">
+                        <div className="flex flex-col items-center justify-center px-4 md:flex-row md:items-start md:justify-start xl:justify-center md:gap-4 2xl:px-8">
                             <div className="flex h-12 w-12 items-center justify-center text-white/50">
                                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                                     <path d="M6 19v-3" />
@@ -156,14 +156,14 @@ export function DhruvaDetailsPage() {
                             <div>
                                 <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-white/50">Payload</p>
                                 <div className="flex items-baseline gap-2">
-                                    <span className="text-[42px] font-bold leading-none text-white md:text-[54px]">1.5</span>
+                                    <span className="text-[42px] font-bold leading-none text-white xl:text-[54px]">1.5</span>
                                     <span className="text-[12px] font-bold uppercase tracking-widest text-white/50">KG</span>
                                 </div>
                             </div>
                         </div>
 
                         {/* Stat 4: Top Speed */}
-                        <div className="flex flex-col items-center justify-center px-4 md:flex-row md:items-start md:justify-end md:gap-4 md:px-8">
+                        <div className="flex flex-col items-center justify-center px-4 md:flex-row md:items-start md:justify-start xl:justify-end md:gap-4 2xl:px-8">
                             <div className="flex h-12 w-12 items-center justify-center text-white/50">
                                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                                     <path d="M12 2v4" />
@@ -180,7 +180,7 @@ export function DhruvaDetailsPage() {
                             <div>
                                 <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-white/50">Top Speed</p>
                                 <div className="flex items-baseline gap-2">
-                                    <span className="text-[42px] font-bold leading-none text-white md:text-[54px]">3.5</span>
+                                    <span className="text-[42px] font-bold leading-none text-white xl:text-[54px]">3.5</span>
                                     <span className="text-[12px] font-bold uppercase tracking-widest text-white/50">Knots</span>
                                 </div>
                             </div>
@@ -190,18 +190,11 @@ export function DhruvaDetailsPage() {
                 </div>
 
                 {/* Right Scroll Indicator */}
-                <div className="absolute top-1/2 right-[30px] z-50 flex -translate-y-1/2 flex-col items-center gap-4 text-white/50">
+                <div className="absolute top-1/2 right-[30px] z-50 hidden md:flex -translate-y-1/2 flex-col items-center gap-4 text-white/50">
                     <span className="text-[10px] font-bold uppercase tracking-[0.2em] [writing-mode:vertical-rl] rotate-180">Scroll</span>
                     <div className="h-2 w-2 rounded-full border border-white/50" />
                 </div>
 
-                {/* Float animation */}
-                <style>{`
-                    @keyframes float {
-                        0%, 100% { transform: translateY(0); }
-                        50% { transform: translateY(-20px); }
-                    }
-                `}</style>
             </section>
 
             {/* Transparent Core Section */}
@@ -651,18 +644,18 @@ export function DhruvaDetailsPage() {
                 </div>
             </section>
             {/* Form Follows Function */}
-            <section className="min-h-screen bg-[#f5f5f5] flex items-center">
+            <section className="min-h-screen overflow-hidden bg-[#f5f5f5] flex items-center">
 
-                <div className="mx-auto grid h-full w-full max-w-[1900px] grid-cols-1 md:grid-cols-4 gap-8 md:gap-10 px-6 md:px-16 py-12 md:py-0">
+                <div className="mx-auto grid h-full w-full max-w-[1900px] grid-cols-1 md:grid-cols-3 xl:grid-cols-4 gap-8 xl:gap-10 px-6 md:px-16 py-12 xl:py-0">
 
                     {/* Left Content */}
-                    <div className="flex flex-col justify-center">
+                    <div className="flex flex-col justify-center md:col-span-3 xl:col-span-1">
 
                         <p className="mb-4 text-xs uppercase tracking-[0.3em] text-gray-500">
                             DESIGN PHILOSOPHY
                         </p>
 
-                        <h2 className="mb-8 font-['Inter'] text-6xl font-black leading-none text-black">
+                        <h2 className="mb-8 font-['Inter'] text-5xl min-[1700px]:text-6xl font-black leading-none text-black">
                             FORM FOLLOWS
                             <br />
                             FUNCTION
@@ -736,7 +729,7 @@ export function DhruvaDetailsPage() {
                     {/* Left Side */}
                     <div>
 
-                        <h2 className="mb-8 md:mb-16 font-['Inter'] text-5xl md:text-7xl font-black leading-[0.95] text-white">
+                        <h2 className="mb-8 md:mb-16 font-['Inter'] text-4xl sm:text-5xl md:text-7xl font-black leading-[0.95] text-white">
                             TECHNICAL
                             <br />
                             SPECIFICATION
@@ -754,14 +747,14 @@ export function DhruvaDetailsPage() {
                             ].map((row, i) => (
                                 <div key={i} className="grid grid-cols-2 border-b border-white/10 mb-10 pb-6">
                                     {/* Left spec */}
-                                    <div className="flex justify-between items-start pr-8">
+                                    <div className="flex flex-col sm:flex-row sm:justify-between items-start pr-4 sm:pr-8">
                                         <span className="text-white/50 whitespace-nowrap">{row.left.label}</span>
-                                        <span className="text-right ml-4">{row.left.value}</span>
+                                        <span className="sm:text-right sm:ml-4">{row.left.value}</span>
                                     </div>
                                     {/* Right spec */}
-                                    <div className="flex justify-between items-start pl-8">
+                                    <div className="flex flex-col sm:flex-row sm:justify-between items-start pl-4 sm:pl-8">
                                         <span className="text-white/50 whitespace-nowrap">{row.right.label}</span>
-                                        <span className="text-right ml-4">{row.right.value}</span>
+                                        <span className="sm:text-right sm:ml-4">{row.right.value}</span>
                                     </div>
                                 </div>
                             ))}
@@ -775,7 +768,7 @@ export function DhruvaDetailsPage() {
                         <img
                             src="/vehicles/dhruva2.webp"
                             alt="Dhruva"
-                            className="w-[1200px] object-contain -translate-x-55"
+                            className="w-[1200px] object-contain xl:-translate-x-55"
                         />
 
                     </div>

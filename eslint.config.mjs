@@ -1,27 +1,20 @@
-import { defineConfig } from "eslint/config";
-import react from "eslint-plugin-react";
+import js from "@eslint/js";
+import { defineConfig, globalIgnores } from "eslint/config";
+import globals from "globals";
 import reactHooks from "eslint-plugin-react-hooks";
+import tseslint from "typescript-eslint";
 
-const eslintConfig = defineConfig([
+export default defineConfig([
+  globalIgnores(["dist/**"]),
   {
-    plugins: {
-      react,
-      "react-hooks": reactHooks,
+    files: ["**/*.{ts,tsx}"],
+    extends: [
+      js.configs.recommended,
+      tseslint.configs.recommended,
+      reactHooks.configs.flat.recommended,
+    ],
+    languageOptions: {
+      globals: globals.browser,
     },
-    rules: {
-      ...react.configs.recommended.rules,
-      ...reactHooks.configs.recommended.rules,
-      "react/react-in-jsx-scope": "off",
-    },
-    settings: {
-      react: {
-        version: "detect",
-      },
-    },
-  },
-  {
-    ignores: ["dist/**", "node_modules/**"],
   },
 ]);
-
-export default eslintConfig;

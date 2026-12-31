@@ -36,10 +36,10 @@ export function Navbar({ dark = false, absolute = false, logoSrc = "/hero/logone
 
   return (
     <header
-      className={`${absolute ? "absolute" : "fixed"} top-0 left-0 w-full z-50 transition-all duration-500 ${hidden ? "-translate-y-full opacity-0" : "translate-y-0 opacity-100"}`}
+      className={`${absolute ? "absolute" : "fixed"} top-0 left-0 w-full z-50 transition-all duration-500 ${hidden && !mobileOpen ? "-translate-y-full opacity-0" : "translate-y-0 opacity-100"}`}
     >
       <nav
-        className={`grid grid-cols-3 items-center px-8 lg:px-12 py-4 transition-all duration-300 ${
+        className={`flex justify-between lg:grid lg:grid-cols-3 items-center px-6 sm:px-8 lg:px-12 py-4 transition-all duration-300 ${
           dark ? "bg-black/90 backdrop-blur-md" : "bg-transparent"
         }`}
       >
@@ -115,6 +115,7 @@ export function Navbar({ dark = false, absolute = false, logoSrc = "/hero/logone
           onClick={() => setMobileOpen(!mobileOpen)}
           className="lg:hidden flex flex-col gap-1.5 p-2"
           aria-label="Toggle menu"
+          aria-expanded={mobileOpen}
         >
           <span
             className={`block w-6 h-0.5 bg-white transition-all duration-300 ${mobileOpen ? "rotate-45 translate-y-2" : ""}`}
@@ -131,7 +132,7 @@ export function Navbar({ dark = false, absolute = false, logoSrc = "/hero/logone
       {/* Mobile Menu */}
       <div
         className={`lg:hidden overflow-hidden transition-all duration-500 ${
-          mobileOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"
+          mobileOpen ? "max-h-[500px] opacity-100 visible" : "max-h-0 opacity-0 invisible"
         }`}
       >
         <div className="bg-black/95 backdrop-blur-xl border-t border-white/10 px-8 py-6 flex flex-col gap-4">
