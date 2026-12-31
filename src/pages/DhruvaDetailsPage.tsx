@@ -2,13 +2,15 @@ import {
     Waves,
     Anchor,
     FlaskConical,
-    Radio
-} from "lucide-react";
-import {
+    Radio,
     Boxes,
     Feather,
     ShieldCheck,
     Wrench,
+    Fan,
+    Box,
+    Crosshair,
+    Navigation,
 } from "lucide-react";
 
 export function DhruvaDetailsPage() {
@@ -16,15 +18,16 @@ export function DhruvaDetailsPage() {
         <div className="bg-[#f5f5f5] text-black">
 
             {/* ── Dhruva Hero Showcase ── */}
-            <section id="dhruva-top" className="relative min-h-screen w-full overflow-hidden bg-[#031426] font-['Inter']">
-                {/* Background Image */}
+            <section id="dhruva-top" className="relative min-h-screen w-full overflow-hidden bg-[#080908] font-['Inter']">
+                {/* Matte black base with subtle corner lime-green atmospheric glows */}
                 <div
-                    className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                    style={{ backgroundImage: "url('/hero/ocean-bg.webp')" }}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                        background:
+                            "radial-gradient(ellipse 46% 52% at 100% 0%, rgba(196, 228, 28, 0.30) 0%, rgba(118, 140, 14, 0.13) 34%, transparent 72%), radial-gradient(ellipse 44% 50% at 0% 100%, rgba(186, 218, 24, 0.25) 0%, rgba(108, 128, 12, 0.11) 34%, transparent 70%), linear-gradient(180deg, #070807 0%, #090b08 55%, #070807 100%)",
+                    }}
                 />
-
-                {/* Deep Ocean Fog overlay */}
-                <div className="absolute inset-0 bg-black/20 backdrop-blur-[20px]" />
 
                 {/* Huge Background Typography */}
                 <div
@@ -64,22 +67,34 @@ export function DhruvaDetailsPage() {
                         <div className="flex flex-col gap-4 sm:flex-row">
                             <button
                                 onClick={() => document.getElementById('dhruva-core-section')?.scrollIntoView({ behavior: 'smooth' })}
-                                className="rounded bg-white px-8 py-4 text-[13px] font-bold tracking-widest text-[#0b1623] transition-transform hover:scale-105 text-center"
+                                className="group inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-lg bg-[#c8e61e] px-8 py-4 text-[13px] font-bold tracking-widest text-[#0b1623] transition-all duration-300 hover:bg-[#d8f335] text-center"
                             >
-                                EXPLORE DESIGN &gt;
+                                EXPLORE DESIGN
+                                <svg
+                                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2.2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                >
+                                    <line x1="5" y1="12" x2="19" y2="12" />
+                                    <polyline points="12 5 19 12 12 19" />
+                                </svg>
                             </button>
                         </div>
                     </div>
 
                     {/* Right Panel (3D Showcase Image) */}
                     <div className="relative z-40 hidden md:flex h-full items-center justify-center">
-                        <div className="relative w-[85%] translate-x-[-5%] translate-y-[-3%] -rotate-12 drop-shadow-[0_20px_50px_rgba(77,168,255,0.15)]">
+                        <div className="relative w-[92%] translate-x-[-3%] translate-y-[-2%] drop-shadow-[0_20px_50px_rgba(196,228,28,0.16)]">
                             <img
-                                src={`/vehicles/dhruva.webp?v=${Date.now()}`}
-                                alt="Dhruva AUV"
+                                src="/vehicles/dhruva1.png"
+                                alt="Dhruva 1 AUV"
                                 className="w-full object-contain animate-[float_8s_ease-in-out_infinite]"
                                 style={{
-                                    filter: "drop-shadow(0 0 40px rgba(255,255,255,0.1))"
+                                    filter: "drop-shadow(0 0 40px rgba(255,255,255,0.08))"
                                 }}
                             />
                         </div>
@@ -192,89 +207,106 @@ export function DhruvaDetailsPage() {
             {/* Transparent Core Section */}
             <section
                 id="dhruva-core-section"
-                className="mx-auto grid max-w-[1800px] grid-cols-1 items-center gap-12 px-6 md:px-16 py-16 md:py-24 lg:grid-cols-2"
+                className="relative w-full overflow-hidden bg-[#080908] text-white"
             >
-                {/* Left Image */}
-                <div className="flex justify-center">
-                    <img
-                        src="/vehicles/core.webp"
-                        alt="Pressure Hull"
-                        className="w-full max-w-[900px] object-contain"
-                    />
-                </div>
+                {/* Matte black base with subtle lime-green atmospheric glows */}
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                        background:
+                            "radial-gradient(ellipse 42% 48% at 0% 0%, rgba(196, 228, 28, 0.16) 0%, rgba(118, 140, 14, 0.06) 38%, transparent 72%), radial-gradient(ellipse 46% 52% at 100% 100%, rgba(186, 218, 24, 0.20) 0%, rgba(108, 128, 12, 0.08) 36%, transparent 72%), linear-gradient(180deg, #070807 0%, #090b08 55%, #070807 100%)",
+                    }}
+                />
 
-                {/* Right Content */}
-                <div>
-                    <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-gray-500">
-                        DESIGN EXCELLENCE
-                    </p>
+                <div className="relative z-10 mx-auto grid max-w-[1800px] grid-cols-1 items-center gap-12 px-6 py-20 md:px-16 md:py-28 lg:grid-cols-2">
+                    {/* Left Image */}
+                    <div className="relative flex justify-center">
+                        {/* Subtle ambient glow behind the acrylic hull */}
+                        <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-x-[6%] inset-y-[12%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(200,230,30,0.16)_0%,rgba(200,230,30,0.04)_48%,transparent_74%)] blur-3xl"
+                        />
+                        <img
+                            src="/vehicles/core.webp"
+                            alt="Pressure Hull"
+                            className="relative z-10 w-full max-w-[900px] object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.75)]"
+                        />
+                    </div>
 
-                    <h2 className="mb-8 font-['Inter'] text-6xl font-black leading-tight">
-                        Designed Around
-                        <br />
-                        a Transparent Core
-                    </h2>
+                    {/* Right Content */}
+                    <div>
+                        <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-[#c8e61e]">
+                            DESIGN EXCELLENCE
+                        </p>
 
-                    <p className="mb-12 max-w-xl text-lg leading-relaxed text-gray-600">
-                        The modular acrylic pressure hull forms the heart of DHRUVA,
-                        protecting mission-critical electronics while enabling modular
-                        integration and rapid maintenance.
-                    </p>
+                        <h2 className="mb-8 font-['Inter'] text-5xl font-black leading-tight text-white md:text-6xl">
+                            Designed Around
+                            <br />
+                            a <span className="text-[#c8e61e]">Transparent Core</span>
+                        </h2>
 
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-5">
+                        <p className="mb-12 max-w-xl text-lg leading-relaxed text-neutral-300/90">
+                            The modular acrylic pressure hull forms the heart of DHRUVA,
+                            protecting mission-critical electronics while enabling modular
+                            integration and rapid maintenance.
+                        </p>
 
-                        {/* Modular */}
-                        <div className="border border-gray-300 p-8">
-                            <Boxes className="mb-4 h-8 w-8 text-gray-700" />
+                        <div className="grid grid-cols-2 gap-5 sm:grid-cols-4">
 
-                            <h3 className="font-semibold">
-                                MODULAR
-                            </h3>
+                            {/* Modular */}
+                            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-sm transition-all duration-300 hover:border-[#c8e61e]/45 hover:bg-[#c8e61e]/[0.05]">
+                                <Boxes className="mb-4 h-8 w-8 text-[#c8e61e]" />
 
-                            <p className="mt-2 text-sm text-gray-500">
-                                Architecture
-                            </p>
+                                <h3 className="font-semibold tracking-wide text-white">
+                                    MODULAR
+                                </h3>
+
+                                <p className="mt-2 text-sm text-neutral-400">
+                                    Architecture
+                                </p>
+                            </div>
+
+                            {/* Lightweight */}
+                            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-sm transition-all duration-300 hover:border-[#c8e61e]/45 hover:bg-[#c8e61e]/[0.05]">
+                                <Feather className="mb-4 h-8 w-8 text-[#c8e61e]" />
+
+                                <h3 className="font-semibold tracking-wide text-white">
+                                    LIGHTWEIGHT
+                                </h3>
+
+                                <p className="mt-2 text-sm text-neutral-400">
+                                    Frame
+                                </p>
+                            </div>
+
+                            {/* Corrosion */}
+                            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-sm transition-all duration-300 hover:border-[#c8e61e]/45 hover:bg-[#c8e61e]/[0.05]">
+                                <ShieldCheck className="mb-4 h-8 w-8 text-[#c8e61e]" />
+
+                                <h3 className="font-semibold tracking-wide text-white">
+                                    CORROSION
+                                </h3>
+
+                                <p className="mt-2 text-sm text-neutral-400">
+                                    Resistant
+                                </p>
+                            </div>
+
+                            {/* Easy Manufacturing */}
+                            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-sm transition-all duration-300 hover:border-[#c8e61e]/45 hover:bg-[#c8e61e]/[0.05]">
+                                <Wrench className="mb-4 h-8 w-8 text-[#c8e61e]" />
+
+                                <h3 className="font-semibold tracking-wide text-white">
+                                    EASY
+                                </h3>
+
+                                <p className="mt-2 text-sm text-neutral-400">
+                                    Manufacturing
+                                </p>
+                            </div>
+
                         </div>
-
-                        {/* Lightweight */}
-                        <div className="border border-gray-300 p-6">
-                            <Feather className="mb-4 h-8 w-8 text-gray-600" />
-
-                            <h3 className="font-semibold">
-                                LIGHTWEIGHT
-                            </h3>
-
-                            <p className="mt-2 text-sm text-gray-500">
-                                Frame
-                            </p>
-                        </div>
-
-                        {/* Corrosion */}
-                        <div className="border border-gray-300 p-6">
-                            <ShieldCheck className="mb-4 h-8 w-8 text-gray-600" />
-
-                            <h3 className="font-semibold">
-                                CORROSION
-                            </h3>
-
-                            <p className="mt-2 text-sm text-gray-500">
-                                Resistant
-                            </p>
-                        </div>
-
-                        {/* Easy Manufacturing */}
-                        <div className="border border-gray-300 p-6">
-                            <Wrench className="mb-4 h-8 w-8 text-gray-600" />
-
-                            <h3 className="font-semibold">
-                                EASY
-                            </h3>
-
-                            <p className="mt-2 text-sm text-gray-500">
-                                Manufacturing
-                            </p>
-                        </div>
-
                     </div>
                 </div>
             </section>
@@ -282,83 +314,249 @@ export function DhruvaDetailsPage() {
             {/* Thrusters Section */}
             <section
                 id="thrusters-section"
-                className="relative min-h-screen overflow-hidden bg-[#031426]"
+                className="relative min-h-screen overflow-hidden bg-[#080908] text-white"
             >
-                {/* Ocean Background */}
-                <div className="absolute inset-0 bg-black" />
+                {/* Matte black base with subtle lime-green atmospheric glows */}
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                        background:
+                            "radial-gradient(ellipse 44% 48% at 50% 56%, rgba(196, 228, 28, 0.16) 0%, rgba(110, 130, 12, 0.06) 44%, transparent 74%), radial-gradient(ellipse 38% 42% at 100% 0%, rgba(196, 228, 28, 0.18) 0%, transparent 65%), radial-gradient(ellipse 38% 42% at 0% 100%, rgba(186, 218, 24, 0.14) 0%, transparent 65%), linear-gradient(180deg, #070807 0%, #090b08 55%, #070807 100%)",
+                    }}
+                />
 
-                <div className="absolute inset-0 bg-black/60" />
-
-                {/* Background Text */}
-                <div className="absolute inset-0 flex justify-center items-start pt-8 pointer-events-none">
-                    <h1
-                        className="font-['Antonio'] text-[10vw] font-black uppercase whitespace-nowrap text-cyan-400/12"
+                {/* Oversized Faded Background Text */}
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 flex justify-center pt-4 md:pt-8"
+                >
+                    <h2
+                        className="select-none whitespace-nowrap font-['Antonio'] text-[13vw] font-black uppercase leading-none tracking-[0.02em] text-[#c8e61e]/22 lg:text-[11vw]"
                         style={{
-                            transform: "scale(1.8,2.3)"
+                            transform: "scale(1.15, 1.35)",
+                            transformOrigin: "top center",
                         }}
                     >
                         8 THRUSTERS
-                    </h1>
+                    </h2>
                 </div>
 
-                <div className="relative z-10 mx-auto w-full grid min-h-screen grid-cols-1 lg:grid-cols-[28%_44%_28%] items-center px-6 lg:px-8 gap-8 py-24 lg:py-0">
+                <div className="relative z-10 mx-auto grid min-h-screen w-full max-w-[1680px] grid-cols-1 items-center gap-12 px-6 py-24 lg:grid-cols-[27%_44%_29%] lg:gap-6 lg:px-12 lg:py-16">
 
                     {/* Left Content */}
-                    <div className="pt-32">
-                        <p className="mb-2 text-xs uppercase tracking-[0.25em] text-white/40">
-                            Total Control
-                        </p>
+                    <div className="flex flex-col justify-center sm:ml-6 lg:ml-12 lg:pt-16 xl:ml-16">
+                        <div className="mb-4 flex items-center gap-4">
+                            <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#c8e61e]">
+                                Total Control
+                            </p>
+                            <span className="h-px w-16 bg-[#c8e61e]/75" />
+                        </div>
 
-                        <h2 className="mb-8 font-['Inter'] text-5xl font-black text-white">
+                        <h2 className="mb-8 font-['Inter'] text-4xl font-black leading-[1.08] tracking-tight text-white sm:text-5xl">
                             8 Thrusters.
                             <br />
-                            Unlimited Precision.
+                            <span className="text-[#c8e61e]">
+                                Unlimited
+                                <br />
+                                Precision.
+                            </span>
                         </h2>
 
-                        <ul className="space-y-4 text-white/80">
-                            <li>✓ 4 Horizontal Thrusters</li>
-                            <li>✓ 4 Vertical Thrusters</li>
-                            <li>✓ Full 6DOF Control</li>
-                            <li>✓ Stable Hovering</li>
-                            <li>✓ Precise Navigation</li>
+                        <ul className="max-w-xs divide-y divide-white/[0.08]">
+                            {[
+                                { label: "4 Horizontal Thrusters", Icon: Fan },
+                                { label: "4 Vertical Thrusters", Icon: Fan },
+                                { label: "Full 6DOF Control", Icon: Box },
+                                { label: "Stable Hovering", Icon: Crosshair },
+                                { label: "Precise Navigation", Icon: Navigation },
+                            ].map(({ label, Icon }) => (
+                                <li
+                                    key={label}
+                                    className="flex items-center gap-4 py-3 text-[15px] font-medium text-white/90"
+                                >
+                                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#c8e61e]/45 bg-[#c8e61e]/[0.06] text-[#c8e61e]">
+                                        <Icon className="h-5 w-5" strokeWidth={1.7} />
+                                    </span>
+                                    <span>{label}</span>
+                                </li>
+                            ))}
                         </ul>
                     </div>
 
-                    {/* Center Image */}
-                    <div className="flex justify-center">
-                        <img
-                            src="/vehicles/dhruva.webp"
-                            alt="Thruster Layout"
-                            className="w-full max-w-[800px]"
+                    {/* Center Vehicle Showcase with Glowing Orbital Rings */}
+                    <div className="relative flex flex-col items-center justify-center lg:pt-14">
+                        {/* Vehicle ambient glow */}
+                        <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-x-[6%] top-[10%] bottom-[16%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(200,232,28,0.18)_0%,rgba(128,154,14,0.06)_48%,transparent_74%)] blur-3xl"
                         />
+
+                        <img
+                            src="/vehicles/dhruva1.png"
+                            alt="Thruster Layout"
+                            className="relative z-10 w-full max-w-[760px] object-contain"
+                            style={{
+                                filter:
+                                    "brightness(1.03) contrast(1.06) saturate(1.1) drop-shadow(0 20px 38px rgba(0,0,0,0.8))",
+                            }}
+                        />
+
+                        {/* Concentric Orbital Ground Rings */}
+                        <svg
+                            aria-hidden="true"
+                            viewBox="0 0 640 120"
+                            className="pointer-events-none relative z-0 -mt-[13%] w-[94%] max-w-[680px]"
+                            fill="none"
+                        >
+                            <defs>
+                                <linearGradient id="thruster-ring-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stopColor="#c8e61e" stopOpacity="0.05" />
+                                    <stop offset="30%" stopColor="#c8e61e" stopOpacity="0.55" />
+                                    <stop offset="50%" stopColor="#e3ff42" stopOpacity="0.95" />
+                                    <stop offset="72%" stopColor="#c8e61e" stopOpacity="0.55" />
+                                    <stop offset="100%" stopColor="#c8e61e" stopOpacity="0.05" />
+                                </linearGradient>
+                                <filter id="thruster-ring-glow" x="-10%" y="-40%" width="120%" height="180%">
+                                    <feGaussianBlur stdDeviation="2.4" result="blur" />
+                                    <feMerge>
+                                        <feMergeNode in="blur" />
+                                        <feMergeNode in="SourceGraphic" />
+                                    </feMerge>
+                                </filter>
+                            </defs>
+                            {/* Outer ring */}
+                            <ellipse
+                                cx="320"
+                                cy="56"
+                                rx="300"
+                                ry="42"
+                                stroke="url(#thruster-ring-grad)"
+                                strokeWidth="1.25"
+                                filter="url(#thruster-ring-glow)"
+                            />
+                            {/* Middle ring */}
+                            <ellipse
+                                cx="320"
+                                cy="54"
+                                rx="242"
+                                ry="31"
+                                stroke="url(#thruster-ring-grad)"
+                                strokeWidth="1"
+                                opacity="0.65"
+                            />
+                            {/* Inner subtle ring */}
+                            <ellipse
+                                cx="320"
+                                cy="52"
+                                rx="176"
+                                ry="21"
+                                stroke="#c8e61e"
+                                strokeWidth="0.8"
+                                strokeDasharray="10 14"
+                                opacity="0.35"
+                            />
+                            {/* Accent nodes on front arc */}
+                            <circle cx="176" cy="92" r="2.2" fill="#d9f24a" opacity="0.85" />
+                            <circle cx="320" cy="98" r="2.5" fill="#e6ff55" opacity="0.95" />
+                            <circle cx="468" cy="91" r="2.2" fill="#d9f24a" opacity="0.85" />
+                        </svg>
                     </div>
 
+                    {/* Right Side: Thruster Breakdown Cards */}
+                    <div className="flex flex-col justify-center gap-6 lg:mr-6 lg:pt-20 xl:mr-10">
 
-                    {/* Right Side */}
-                    <div className="flex flex-col justify-center gap-10 lg:gap-20 text-white pt-10 lg:pt-40 px-4">
+                        {/* Card 1: 4 Vertical Thrusters */}
+                        <div className="flex items-center justify-between gap-4 rounded-2xl border border-[#c8e61e]/35 bg-[#0a0d08]/70 p-6 backdrop-blur-sm transition-all duration-300 hover:border-[#c8e61e]/65 hover:bg-[#c8e61e]/[0.05]">
+                            <div className="flex flex-col">
+                                <div className="mb-3 text-[#c8e61e]">
+                                    <svg width="28" height="36" viewBox="0 0 28 36" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+                                        <line x1="14" y1="3" x2="14" y2="33" />
+                                        <polyline points="7 10 14 3 21 10" />
+                                        <polyline points="7 26 14 33 21 26" />
+                                    </svg>
+                                </div>
+                                <h3 className="text-xl font-bold text-white">
+                                    4 Vertical Thrusters
+                                </h3>
+                                <p className="mt-1.5 text-sm text-neutral-400">
+                                    Depth control and stable hovering.
+                                </p>
+                            </div>
 
-                        <div className="text-center">
-                            <div className="mb-4 text-5xl lg:text-7xl">↕</div>
-
-                            <h3 className="text-xl lg:text-2xl font-bold">
-                                4 Vertical Thrusters
-                            </h3>
-
-                            <p className="mt-3 text-white/60">
-                                Depth control and stable hovering.
-                            </p>
+                            {/* Wireframe Front View Diagram */}
+                            <svg
+                                aria-hidden="true"
+                                viewBox="0 0 120 120"
+                                className="h-24 w-24 shrink-0 sm:h-28 sm:w-28"
+                                fill="none"
+                            >
+                                {/* Thrust arrow Up */}
+                                <path d="M60 28V8M54 14l6-6 6 6" stroke="#c8e61e" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                                {/* Thrust arrow Down */}
+                                <path d="M60 90v20M54 104l6 6 6-6" stroke="#c8e61e" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                                {/* AUV front silhouette */}
+                                <path
+                                    d="M60 32c-8 0-12 8-18 20-7 13-16 20-16 26 0 7 6 10 15 10h38c9 0 15-3 15-10 0-6-9-13-16-26-6-12-10-20-18-20z"
+                                    stroke="#c8e61e"
+                                    strokeWidth="1.2"
+                                    fill="rgba(200,230,30,0.06)"
+                                    opacity="0.85"
+                                />
+                                {/* Inner rings */}
+                                <circle cx="60" cy="56" r="12" stroke="#c8e61e" strokeWidth="1" opacity="0.7" />
+                                <circle cx="60" cy="56" r="8" stroke="#c8e61e" strokeWidth="0.9" opacity="0.5" />
+                                <circle cx="40" cy="75" r="7" stroke="#c8e61e" strokeWidth="1" opacity="0.7" />
+                                <circle cx="80" cy="75" r="7" stroke="#c8e61e" strokeWidth="1" opacity="0.7" />
+                                {/* Side vertical thruster pods */}
+                                <rect x="16" y="42" width="12" height="16" rx="2" stroke="#c8e61e" strokeWidth="1" opacity="0.65" />
+                                <rect x="92" y="42" width="12" height="16" rx="2" stroke="#c8e61e" strokeWidth="1" opacity="0.65" />
+                                <line x1="28" y1="50" x2="39" y2="50" stroke="#c8e61e" strokeWidth="1" opacity="0.55" />
+                                <line x1="81" y1="50" x2="92" y2="50" stroke="#c8e61e" strokeWidth="1" opacity="0.55" />
+                            </svg>
                         </div>
 
-                        <div className="text-center">
-                            <div className="mb-4 text-5xl lg:text-7xl">↔</div>
+                        {/* Card 2: 4 Horizontal Thrusters */}
+                        <div className="flex items-center justify-between gap-4 rounded-2xl border border-[#c8e61e]/35 bg-[#0a0d08]/70 p-6 backdrop-blur-sm transition-all duration-300 hover:border-[#c8e61e]/65 hover:bg-[#c8e61e]/[0.05]">
+                            <div className="flex flex-col">
+                                <div className="mb-3 text-[#c8e61e]">
+                                    <svg width="38" height="26" viewBox="0 0 38 26" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+                                        <line x1="3" y1="13" x2="35" y2="13" />
+                                        <polyline points="10 6 3 13 10 20" />
+                                        <polyline points="28 6 35 13 28 20" />
+                                    </svg>
+                                </div>
+                                <h3 className="text-xl font-bold text-white">
+                                    4 Horizontal Thrusters
+                                </h3>
+                                <p className="mt-1.5 text-sm text-neutral-400">
+                                    Precise movement and navigation.
+                                </p>
+                            </div>
 
-                            <h3 className="text-xl lg:text-2xl font-bold">
-                                4 Horizontal Thrusters
-                            </h3>
-
-                            <p className="mt-3 text-white/60">
-                                Precise movement and navigation.
-                            </p>
+                            {/* Wireframe Top View Diagram */}
+                            <svg
+                                aria-hidden="true"
+                                viewBox="0 0 120 120"
+                                className="h-24 w-24 shrink-0 sm:h-28 sm:w-28"
+                                fill="none"
+                            >
+                                {/* Thrust arrow Left */}
+                                <path d="M28 60H8M14 54l-6 6 6 6" stroke="#c8e61e" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                                {/* Thrust arrow Right */}
+                                <path d="M92 60h20M106 54l6 6-6 6" stroke="#c8e61e" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                                {/* AUV top-down chassis */}
+                                <rect x="38" y="24" width="44" height="72" rx="6" stroke="#c8e61e" strokeWidth="1.2" fill="rgba(200,230,30,0.06)" opacity="0.85" />
+                                {/* Pressure hull core */}
+                                <rect x="46" y="34" width="28" height="52" rx="3" stroke="#c8e61e" strokeWidth="1" opacity="0.6" />
+                                <line x1="46" y1="50" x2="74" y2="50" stroke="#c8e61e" strokeWidth="0.9" opacity="0.45" />
+                                <line x1="46" y1="70" x2="74" y2="70" stroke="#c8e61e" strokeWidth="0.9" opacity="0.45" />
+                                {/* 4 corner thrusters */}
+                                <rect x="30" y="26" width="8" height="18" rx="2" stroke="#c8e61e" strokeWidth="1" opacity="0.7" />
+                                <rect x="82" y="26" width="8" height="18" rx="2" stroke="#c8e61e" strokeWidth="1" opacity="0.7" />
+                                <rect x="30" y="76" width="8" height="18" rx="2" stroke="#c8e61e" strokeWidth="1" opacity="0.7" />
+                                <rect x="82" y="76" width="8" height="18" rx="2" stroke="#c8e61e" strokeWidth="1" opacity="0.7" />
+                            </svg>
                         </div>
 
                     </div>
@@ -366,84 +564,83 @@ export function DhruvaDetailsPage() {
                 </div>
             </section>
             {/* Applications Section */}
-            <section className="relative min-h-screen overflow-hidden">
+            <section className="relative min-h-screen overflow-hidden bg-[#080908] text-white">
 
-                {/* Background Image */}
+                {/* Matte black base with subtle corner lime-green atmospheric glows */}
                 <div
-                    className="absolute inset-0 bg-cover bg-center"
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0"
                     style={{
-                        backgroundImage: "url('/hero/underwater-applications.webp')",
+                        background:
+                            "radial-gradient(ellipse 46% 52% at 100% 0%, rgba(196, 228, 28, 0.30) 0%, rgba(118, 140, 14, 0.13) 34%, transparent 72%), radial-gradient(ellipse 44% 50% at 0% 100%, rgba(186, 218, 24, 0.25) 0%, rgba(108, 128, 12, 0.11) 34%, transparent 70%), linear-gradient(180deg, #070807 0%, #090b08 55%, #070807 100%)",
                     }}
                 />
 
-                {/* Dark Overlay */}
-                <div className="absolute inset-0 bg-black/45" />
+                <div className="relative z-10 flex min-h-screen flex-col items-center justify-center px-10 py-20">
 
-                <div className="relative z-10 flex min-h-screen flex-col items-center justify-center px-10">
-
-                    <p className="mb-3 text-xs uppercase tracking-[0.35em] text-white/60">
+                    <p className="mb-3 text-xs font-semibold uppercase tracking-[0.35em] text-[#c8e61e]">
                         BUILT FOR THE OCEAN
                     </p>
 
-                    <h2 className="mb-10 md:mb-16 text-center font-['Inter'] text-4xl md:text-6xl font-black text-white">
-                        Versatile. Reliable. Autonomous.
+                    <h2 className="mb-10 text-center font-['Inter'] text-4xl font-black text-white md:mb-16 md:text-6xl">
+                        Versatile. <span className="text-[#c8e61e]">Reliable.</span> Autonomous.
                     </h2>
 
-                    <div className="grid w-full max-w-7xl grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div className="grid w-full max-w-7xl grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
 
-                        <div className="rounded-xl border border-white/20 bg-white/5 p-8 backdrop-blur-sm">
+                        <div className="rounded-xl border border-white/10 bg-white/[0.03] p-8 backdrop-blur-sm transition-all duration-300 hover:border-[#c8e61e]/45 hover:bg-[#c8e61e]/[0.05]">
                             <div className="mb-6 flex justify-center">
-                                <Waves size={64} strokeWidth={1.5} className="text-white" />
+                                <Waves size={64} strokeWidth={1.5} className="text-[#c8e61e]" />
                             </div>
 
                             <h3 className="mb-4 text-center text-xl font-bold text-white">
                                 Inspection Mission
                             </h3>
 
-                            <p className="text-center text-white/70">
+                            <p className="text-center text-neutral-300/80">
                                 Structural inspection of bridges,
                                 dams, pipelines and offshore assets.
                             </p>
                         </div>
 
-                        <div className="rounded-xl border border-white/20 bg-white/5 p-8 backdrop-blur-sm">
+                        <div className="rounded-xl border border-white/10 bg-white/[0.03] p-8 backdrop-blur-sm transition-all duration-300 hover:border-[#c8e61e]/45 hover:bg-[#c8e61e]/[0.05]">
                             <div className="mb-6 flex justify-center">
-                                <Anchor size={64} strokeWidth={1.5} className="text-white" />
+                                <Anchor size={64} strokeWidth={1.5} className="text-[#c8e61e]" />
                             </div>
                             <h3 className="mb-4 text-center text-xl font-bold text-white">
                                 Research Applications
                             </h3>
 
-                            <p className="text-center text-white/70">
+                            <p className="text-center text-neutral-300/80">
                                 Oceanography, habitat mapping
                                 and environmental monitoring.
                             </p>
                         </div>
 
-                        <div className="rounded-xl border border-white/20 bg-white/5 p-8 backdrop-blur-sm">
+                        <div className="rounded-xl border border-white/10 bg-white/[0.03] p-8 backdrop-blur-sm transition-all duration-300 hover:border-[#c8e61e]/45 hover:bg-[#c8e61e]/[0.05]">
                             <div className="mb-6 flex justify-center">
-                                <FlaskConical size={64} strokeWidth={1.5} className="text-white" />
+                                <FlaskConical size={64} strokeWidth={1.5} className="text-[#c8e61e]" />
                             </div>
                             <h3 className="mb-4 text-center text-xl font-bold text-white">
                                 Academic Development
                             </h3>
 
-                            <p className="text-center text-white/70">
+                            <p className="text-center text-neutral-300/80">
                                 A modular platform for innovation,
                                 learning and experimentation.
                             </p>
                         </div>
 
-                        <div className="rounded-xl border border-white/20 bg-white/5 p-8 backdrop-blur-sm">
+                        <div className="rounded-xl border border-white/10 bg-white/[0.03] p-8 backdrop-blur-sm transition-all duration-300 hover:border-[#c8e61e]/45 hover:bg-[#c8e61e]/[0.05]">
                             <div className="mb-6 flex justify-center">
-                                <Radio size={64} strokeWidth={1.5} className="text-white" />
+                                <Radio size={64} strokeWidth={1.5} className="text-[#c8e61e]" />
                             </div>
 
                             <h3 className="mb-4 text-center text-xl font-bold text-white">
                                 Autonomous Navigation
                             </h3>
 
-                            <p className="text-center text-white/70">
+                            <p className="text-center text-neutral-300/80">
                                 Advanced sensors and control
                                 algorithms for autonomous operation.
                             </p>

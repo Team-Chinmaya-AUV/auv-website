@@ -3,9 +3,10 @@ import { useState, useEffect } from "react";
 interface NavbarProps {
   dark?: boolean;
   absolute?: boolean;
+  logoSrc?: string;
 }
 
-export function Navbar({ dark = false, absolute = false }: NavbarProps) {
+export function Navbar({ dark = false, absolute = false, logoSrc = "/hero/logonew.png" }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -45,7 +46,7 @@ export function Navbar({ dark = false, absolute = false }: NavbarProps) {
         {/* Logo */}
         <a href="#home" className="flex items-center gap-3 group">
           <img
-            src="/hero/logo.png?v=2"
+            src={logoSrc}
             alt="Chinmaya AUV Logo"
             className="h-16 w-auto object-contain group-hover:opacity-80 transition-opacity duration-300"
           />
@@ -72,7 +73,7 @@ export function Navbar({ dark = false, absolute = false }: NavbarProps) {
                 <>
                   <button
                     onClick={() => setDropdownOpen((prev) => !prev)}
-                    className="relative px-4 py-2 text-[13px] font-medium tracking-wider text-slate-300 hover:text-white transition-colors duration-300 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-0 after:h-[2px] after:bg-cyan-400 after:transition-all after:duration-300 hover:after:w-3/4 flex items-center gap-1"
+                    className="relative px-4 py-2 text-[13px] font-medium tracking-wider text-slate-300 hover:text-white transition-colors duration-300 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-0 after:h-[2px] after:bg-[#c8e61e] after:transition-all after:duration-300 hover:after:w-3/4 flex items-center gap-1"
                   >
                     {link.label}
                     <svg className={`w-3 h-3 transition-transform duration-300 ${dropdownOpen ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
@@ -84,7 +85,7 @@ export function Navbar({ dark = false, absolute = false }: NavbarProps) {
                           key={sublink.label}
                           href={sublink.href}
                           onClick={() => setDropdownOpen(false)}
-                          className="relative px-6 py-4 text-[13px] font-medium tracking-wider text-slate-300 hover:text-white transition-colors duration-300 text-center after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-0 after:h-[2px] after:bg-cyan-400 after:transition-all after:duration-300 hover:after:w-3/4"
+                          className="relative px-6 py-4 text-[13px] font-medium tracking-wider text-slate-300 hover:text-white transition-colors duration-300 text-center after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-0 after:h-[2px] after:bg-[#c8e61e] after:transition-all after:duration-300 hover:after:w-3/4"
                         >
                           {sublink.label}
                         </a>
@@ -95,7 +96,7 @@ export function Navbar({ dark = false, absolute = false }: NavbarProps) {
               ) : (
                 <a
                   href={link.href}
-                  className="relative px-4 py-2 text-[13px] font-medium tracking-wider text-slate-300 hover:text-white transition-colors duration-300 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-0 after:h-[2px] after:bg-cyan-400 after:transition-all after:duration-300 hover:after:w-3/4"
+                  className="relative px-4 py-2 text-[13px] font-medium tracking-wider text-slate-300 hover:text-white transition-colors duration-300 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-0 after:h-[2px] after:bg-[#c8e61e] after:transition-all after:duration-300 hover:after:w-3/4"
                 >
                   {link.label}
                 </a>
